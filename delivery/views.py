@@ -183,15 +183,18 @@ def view_menu(request, restaurant_id, username):
                      "restaurant" : restaurant, 
                      "username":username})
 
-def add_to_cart(request, item_id, username):
-    item = Item.objects.get(id = item_id)
-    customer = User.objects.get(username = username)
+from django.shortcuts import redirect, get_object_or_404
 
-    cart, created = Cart.objects.get_or_create(customer = customer)
+def add_to_cart(request, item_id, username):
+    item = get_object_or_404(Item, id=item_id)
+    customer = get_object_or_404(User, username=username)
+
+    cart, created = Cart.objects.get_or_create(customer=customer)
 
     cart.items.add(item)
+    cart.save()
 
-    return HttpResponse('added to cart')
+    return redirect('show_cart', username=username)
 
 def show_cart(request, username):
     customer = User.objects.get(username = username)

@@ -11,6 +11,10 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -117,6 +121,9 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 
-RAZORPAY_KEY_ID = 'rzp_test_lT6VV3Hhr4yCQ'
-RAZORPAY_KEY_SECRET = 'eFILRtRtJqNpE4Qkz5a3K9'
+RAZORPAY_KEY_ID = os.getenv("RAZORPAY_KEY_ID").strip()
+RAZORPAY_KEY_SECRET = os.getenv("RAZORPAY_KEY_SECRET").strip()
+
+print("RZP KEY ID =", RAZORPAY_KEY_ID)
+print("RZP KEY SECRET =", RAZORPAY_KEY_SECRET)
 
